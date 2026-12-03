@@ -432,8 +432,8 @@ export const projects = [
       'Expand distribution to 5+ neighbouring Delhi schools and launch custom school-logo recycled diaries.',
     techStack: ['100% Recycled Newspaper', 'Biodegradable Seed Capsules', 'Seed-Paper Craft', 'Eco Kraft Branding'],
     sdgs: ['SDG 12: Responsible Consumption', 'SDG 13: Climate Action', 'SDG 15: Life on Land'],
-    coverImage: '/images/proj-hydro-farm.jpg',
-    galleryImages: ['/images/proj-hydro-farm.jpg'],
+    coverImage: '/images/blomine.png',
+    galleryImages: ['/images/blomine.png'],
     videoUrl: '',
     links: { demo: '', github: '', presentation: '' },
     presentationFile: {

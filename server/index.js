@@ -30,6 +30,10 @@ app.use(
   },
   express.static(UPLOADS_DIR)
 );
+// Serve tracked assets from public/uploads in development, then the built copy
+// in production, after checking the local runtime upload directory.
+app.use('/uploads', express.static(path.resolve(__dirname, '../public/uploads')));
+app.use('/uploads', express.static(path.join(DIST_DIR, 'uploads')));
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, service: 'neev-cms-api' });

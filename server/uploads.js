@@ -142,18 +142,23 @@ mediaPublicRouter.get('/:id/download', (req, res) => {
     return res.status(404).json({ error: 'File not found' });
   }
   const subDir = row.category === 'image' ? 'images' : 'presentations';
-  const diskPath = path.join(UPLOADS_DIR, subDir, row.stored_name);
-  if (!fs.existsSync(diskPath)) {
+  const diskDir = path.join(UPLOADS_DIR, subDir);
+  const diskPath = path.join(diskDir, row.stored_name);
+  const publicAssetPath = path.resolve(UPLOADS_DIR, '../../public/uploads', subDir, row.stored_name);
+  const builtAssetDir = path.resolve(UPLOADS_DIR, '../../dist/uploads', subDir);
+  const builtAssetPath = path.join(builtAssetDir, row.stored_name);
+  const filePath = [diskPath, publicAssetPath, builtAssetPath].find((candidate) => fs.existsSync(candidate));
+  if (!filePath) {
     return res.status(404).json({ error: 'Stored file missing on disk' });
   }
-  const subDirPath = path.join(UPLOADS_DIR, subDir);
+  const fileDir = path.dirname(filePath);
   const inline = req.query.inline === '1' && row.extension === '.pdf';
   if (inline) {
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `inline; filename="${row.original_name}"`);
-    return res.sendFile(row.stored_name, { root: subDirPath });
+    return res.sendFile(row.stored_name, { root: fileDir });
   }
-  return res.download(diskPath, row.original_name, { dotfiles: 'allow' });
+  return res.download(filePath, row.original_name, { dotfiles: 'allow' });
 });
 
 // Admin: list all media files with associated project title

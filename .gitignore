@@ -6,3 +6,4 @@ server/data/*.db-wal
 server/data/*.db-shm
 server/data/.session-secret
 server/uploads/
+public/uploads/presentations/
