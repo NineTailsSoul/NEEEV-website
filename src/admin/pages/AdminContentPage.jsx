@@ -60,7 +60,7 @@ export default function AdminContentPage() {
   if (loading || !content) {
     return (
       <div className="py-24 flex justify-center">
-        <Loader2 className="w-6 h-6 text-[#FF5500] animate-spin" />
+        <Loader2 className="w-6 h-6 text-[#0284C7] animate-spin" />
       </div>
     );
   }
@@ -83,7 +83,7 @@ export default function AdminContentPage() {
       type="button"
       disabled={savingKey === sectionKey}
       onClick={() => saveSection(sectionKey, value, label)}
-      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF5500] hover:bg-[#ff6a1a] text-black text-xs sm:text-sm font-semibold disabled:opacity-60"
+      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold disabled:opacity-60"
     >
       {savingKey === sectionKey ? (
         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -112,7 +112,7 @@ export default function AdminContentPage() {
             onClick={() => setTab(t.id)}
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
               tab === t.id
-                ? 'bg-[#FF5500] text-black font-semibold'
+                ? 'bg-sky-600 text-white font-semibold'
                 : 'bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-300'
             }`}
           >
@@ -316,7 +316,7 @@ export default function AdminContentPage() {
                       ],
                     })
                   }
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#FF5500]"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#0284C7]"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add Pillar
                 </button>
@@ -398,7 +398,7 @@ export default function AdminContentPage() {
                     key={secKey}
                     className="p-4 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/[0.08] space-y-2.5"
                   >
-                    <p className="font-mono text-xs uppercase text-[#FF5500]">{secKey} section</p>
+                    <p className="font-mono text-xs uppercase text-[#0284C7]">{secKey} section</p>
                     <input
                       type="text"
                       value={sec.eyebrow || ''}
@@ -453,7 +453,7 @@ export default function AdminContentPage() {
                 onChange={(e) =>
                   updateKey('stats', { ...stats, useAutoCounts: e.target.checked })
                 }
-                className="accent-[#FF5500]"
+                className="accent-sky-600"
               />
               Automatically compute live counts from published Projects, Tracks & Members
             </label>
@@ -471,7 +471,7 @@ export default function AdminContentPage() {
                       ],
                     })
                   }
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#FF5500]"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#0284C7]"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add Counter Tile
                 </button>
@@ -586,7 +586,7 @@ export default function AdminContentPage() {
                         copy[idx] = { ...item, visible: e.target.checked };
                         updateKey('navigation', copy);
                       }}
-                      className="accent-[#FF5500]"
+                      className="accent-sky-600"
                     />
                     Visible
                   </label>
@@ -681,7 +681,7 @@ export default function AdminContentPage() {
                       ],
                     })
                   }
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#FF5500]"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#0284C7]"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add Link
                 </button>
@@ -825,7 +825,7 @@ export default function AdminContentPage() {
                             copy[idx] = { ...ann, active: e.target.checked };
                             updateKey('announcements', copy);
                           }}
-                          className="accent-[#FF5500]"
+                          className="accent-sky-600"
                         />
                         Active
                       </label>
@@ -906,7 +906,7 @@ export default function AdminContentPage() {
                             copy[idx] = { ...faq, published: e.target.checked };
                             updateKey('faqs', copy);
                           }}
-                          className="accent-[#FF5500]"
+                          className="accent-sky-600"
                         />
                         Published
                       </label>
@@ -1026,7 +1026,7 @@ export default function AdminContentPage() {
                           copy[idx] = { ...item, published: e.target.checked };
                           updateKey('gallery', copy);
                         }}
-                        className="accent-[#FF5500]"
+                        className="accent-sky-600"
                       />
                       Published
                     </label>

@@ -59,7 +59,7 @@ if (fs.existsSync(DIST_DIR)) {
 // Global error handler (including Multer size/format errors)
 app.use((err, req, res, next) => {
   if (err?.code === 'LIMIT_FILE_SIZE') {
-    return res.status(400).json({ error: 'Uploaded file exceeds the maximum allowed size (35 MB).' });
+    return res.status(400).json({ error: 'Uploaded file exceeds the maximum allowed size (100 MB).' });
   }
   if (err) {
     return res.status(err.status || 400).json({ error: err.message || 'Server error' });

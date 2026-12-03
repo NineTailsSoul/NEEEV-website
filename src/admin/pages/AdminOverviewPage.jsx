@@ -40,7 +40,7 @@ export default function AdminOverviewPage() {
   if (loading) {
     return (
       <div className="py-24 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-[#FF5500] animate-spin" />
+        <Loader2 className="w-6 h-6 text-[#0284C7] animate-spin" />
       </div>
     );
   }
@@ -62,28 +62,28 @@ export default function AdminOverviewPage() {
       value: stats.totalProjects,
       sub: `${stats.publishedProjects} published · ${stats.draftProjects} draft/hidden`,
       icon: FolderKanban,
-      accent: 'text-[#FF5500]',
+      accent: 'text-[#0284C7]',
     },
     {
       label: 'Featured Projects',
       value: stats.featuredProjects,
       sub: 'Spotlighted on homepage',
       icon: Sparkles,
-      accent: 'text-[#B8FF29]',
+      accent: 'text-[#0EA5E9]',
     },
     {
       label: 'Teams & Members',
       value: `${stats.totalTeams} / ${stats.totalMembers}`,
       sub: 'Participating teams / student builders',
       icon: Users,
-      accent: 'text-[#FF5500]',
+      accent: 'text-[#0284C7]',
     },
     {
       label: 'Presentations & Media',
       value: stats.totalPresentations,
       sub: `PPT / PPTX / PDF · ${stats.totalImages} uploaded images`,
       icon: FileText,
-      accent: 'text-[#B8FF29]',
+      accent: 'text-[#0EA5E9]',
     },
   ];
 
@@ -101,23 +101,23 @@ export default function AdminOverviewPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             to="/admin/projects?new=1"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF5500] hover:bg-[#ff6a1a] text-black text-xs sm:text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" />
             New Project
           </Link>
           <Link
             to="/admin/teams"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.12] text-xs sm:text-sm font-medium hover:border-[#FF5500]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.12] text-xs sm:text-sm font-medium hover:border-[#0284C7]"
           >
-            <Users className="w-4 h-4 text-[#FF5500]" />
+            <Users className="w-4 h-4 text-[#0284C7]" />
             Manage Teams
           </Link>
           <Link
             to="/admin/media"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.12] text-xs sm:text-sm font-medium hover:border-[#FF5500]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.12] text-xs sm:text-sm font-medium hover:border-[#0284C7]"
           >
-            <ImageIcon className="w-4 h-4 text-[#B8FF29]" />
+            <ImageIcon className="w-4 h-4 text-[#0EA5E9]" />
             Upload Files
           </Link>
         </div>
@@ -151,7 +151,7 @@ export default function AdminOverviewPage() {
         <div className="lg:col-span-5 p-6 rounded-2xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.08]">
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-display text-base font-bold flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#FF5500]" />
+              <Layers className="w-4 h-4 text-[#0284C7]" />
               Projects by Track
             </h2>
             <span className="font-mono text-xs text-zinc-500">{stats.totalProjects} total</span>
@@ -166,7 +166,7 @@ export default function AdminOverviewPage() {
                 </div>
                 <div className="h-2 rounded-full bg-zinc-100 dark:bg-white/[0.06] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#FF5500] to-[#B8FF29]"
+                    className="h-full rounded-full bg-gradient-to-r from-sky-600 to-cyan-400"
                     style={{ width: `${Math.round((item.count / maxCat) * 100)}%` }}
                   />
                 </div>
@@ -183,7 +183,7 @@ export default function AdminOverviewPage() {
             </div>
             <div className="h-2.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] overflow-hidden flex">
               <div
-                className="bg-emerald-500 dark:bg-[#B8FF29]"
+                className="bg-emerald-500 dark:bg-[#0EA5E9]"
                 style={{
                   width: `${
                     stats.totalProjects ? (stats.publishedProjects / stats.totalProjects) * 100 : 0
@@ -201,7 +201,7 @@ export default function AdminOverviewPage() {
               <h2 className="font-display text-base font-bold">Recently Updated Projects</h2>
               <Link
                 to="/admin/projects"
-                className="inline-flex items-center gap-1 text-xs font-mono text-[#FF5500] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-mono text-[#0284C7] hover:underline"
               >
                 All Projects <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -211,7 +211,7 @@ export default function AdminOverviewPage() {
                 <div key={p.id} className="py-3 flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs text-[#FF5500]">{p.code}</span>
+                      <span className="font-mono text-xs text-[#0284C7]">{p.code}</span>
                       <span className="text-sm font-medium truncate">{p.title}</span>
                     </div>
                     <p className="text-xs text-zinc-500">{p.category}</p>
@@ -226,7 +226,7 @@ export default function AdminOverviewPage() {
 
           <div className="p-6 rounded-2xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.08]">
             <h2 className="font-display text-base font-bold flex items-center gap-2 mb-4">
-              <Clock className="w-4 h-4 text-[#B8FF29]" />
+              <Clock className="w-4 h-4 text-[#0EA5E9]" />
               Recent CMS Activity
             </h2>
             {recentActivity.length === 0 ? (
@@ -236,7 +236,7 @@ export default function AdminOverviewPage() {
                 {recentActivity.map((act) => (
                   <li key={act.id} className="flex items-center justify-between gap-3 text-xs">
                     <span className="truncate">
-                      <span className="font-mono uppercase text-[#FF5500] mr-2">{act.action}</span>
+                      <span className="font-mono uppercase text-[#0284C7] mr-2">{act.action}</span>
                       <span className="text-zinc-500 mr-1.5">{act.entity_type}:</span>
                       <span className="font-medium">{act.entity_label}</span>
                     </span>

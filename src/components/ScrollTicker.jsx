@@ -26,7 +26,7 @@ export default function ScrollTicker() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="relative py-3.5 border-b border-white/[0.08] bg-[#0B0B0F] overflow-hidden select-none"
+      className="relative py-3.5 border-b border-white/10 bg-[#060B15] overflow-hidden select-none"
     >
       <motion.div
         style={{ x: xShift }}
@@ -35,17 +35,17 @@ export default function ScrollTicker() {
         {repeated.map((label, idx) => (
           <div key={`${label}-${idx}`} className="inline-flex items-center gap-6">
             <span
-              className={`font-mono text-xs uppercase tracking-[0.22em] ${
+              className={`font-mono text-xs uppercase tracking-[0.22em] font-medium ${
                 idx % 3 === 0
-                  ? 'text-[#FF5500]'
+                  ? 'text-[#0D84FF]'
                   : idx % 3 === 1
-                    ? 'text-zinc-300'
-                    : 'text-[#B8FF29]'
+                    ? 'text-slate-200'
+                    : 'text-[#38BDF8]'
               }`}
             >
               {label}
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-500/50" />
           </div>
         ))}
       </motion.div>

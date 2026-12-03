@@ -78,13 +78,13 @@ export function StatusBadge({ status, visibility }) {
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium ${
         isPublished
-          ? 'bg-emerald-500/15 text-emerald-600 dark:text-[#B8FF29] border border-emerald-500/30'
+          ? 'bg-emerald-500/15 text-emerald-600 dark:text-[#0EA5E9] border border-emerald-500/30'
           : 'bg-zinc-200 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-400 border border-zinc-300 dark:border-white/[0.1]'
       }`}
     >
       <span
         className={`w-1.5 h-1.5 rounded-full ${
-          isPublished ? 'bg-emerald-500 dark:bg-[#B8FF29]' : 'bg-zinc-500'
+          isPublished ? 'bg-emerald-500 dark:bg-[#0EA5E9]' : 'bg-zinc-500'
         }`}
       />
       {visibility === 'hidden' ? 'Hidden' : status === 'draft' ? 'Draft' : 'Published'}
@@ -141,7 +141,7 @@ export function TagInput({ label, values = [], onChange, placeholder = 'Add item
             }
           }}
           placeholder={placeholder}
-          className="flex-1 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-300 dark:border-white/[0.12] text-sm focus:outline-none focus:border-[#FF5500]"
+          className="flex-1 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-300 dark:border-white/[0.12] text-sm focus:outline-none focus:border-[#0284C7]"
         />
         <button
           type="button"
@@ -197,9 +197,9 @@ export function ImageUploadField({ label, value, onChange, projectId = '' }) {
             value={value || ''}
             onChange={(e) => onChange(e.target.value)}
             placeholder="/images/... or upload a file"
-            className="flex-1 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-300 dark:border-white/[0.12] text-sm focus:outline-none focus:border-[#FF5500]"
+            className="flex-1 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-300 dark:border-white/[0.12] text-sm focus:outline-none focus:border-[#0284C7]"
           />
-          <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FF5500] hover:bg-[#ff6a1a] text-black text-xs font-semibold cursor-pointer shrink-0">
+          <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold cursor-pointer shrink-0">
             {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
             {uploading ? 'Uploading...' : 'Upload'}
             <input
@@ -217,7 +217,7 @@ export function ImageUploadField({ label, value, onChange, projectId = '' }) {
 }
 
 export const inputClass =
-  'w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-300 dark:border-white/[0.12] text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#FF5500] transition-colors';
+  'w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-300 dark:border-white/[0.12] text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#0284C7] transition-colors';
 
 export const labelClass =
   'block text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5';

@@ -9,7 +9,7 @@ import { requireAdmin } from './auth.js';
 const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif']);
 const PRESENTATION_EXTS = new Set(['.pdf', '.ppt', '.pptx']);
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
-const MAX_PRESENTATION_BYTES = 35 * 1024 * 1024; // 35 MB
+const MAX_PRESENTATION_BYTES = 100 * 1024 * 1024; // 100 MB
 
 function classifyExt(ext) {
   if (IMAGE_EXTS.has(ext)) return 'image';

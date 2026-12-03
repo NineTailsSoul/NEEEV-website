@@ -35,22 +35,22 @@ export function ToastProvider({ children }) {
               key={t.id}
               className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl border shadow-xl backdrop-blur-md text-sm ${
                 isError
-                  ? 'bg-red-950/90 border-red-500/40 text-red-100'
+                  ? 'bg-red-50 border-red-200 text-red-900'
                   : isInfo
-                    ? 'bg-zinc-900/95 border-white/15 text-zinc-100'
-                    : 'bg-zinc-900/95 border-[#B8FF29]/40 text-zinc-100'
+                    ? 'bg-white border-slate-200 text-slate-800'
+                    : 'bg-white border-sky-200 text-slate-900'
               }`}
             >
               <Icon
                 className={`w-4 h-4 mt-0.5 shrink-0 ${
-                  isError ? 'text-red-400' : isInfo ? 'text-[#FF5500]' : 'text-[#B8FF29]'
+                  isError ? 'text-red-500' : isInfo ? 'text-sky-600' : 'text-sky-600'
                 }`}
               />
               <span className="flex-1 leading-snug">{t.message}</span>
               <button
                 type="button"
                 onClick={() => removeToast(t.id)}
-                className="text-zinc-400 hover:text-white"
+                className="text-slate-400 hover:text-slate-800"
                 aria-label="Dismiss notification"
               >
                 <X className="w-4 h-4" />

@@ -1,4 +1,6 @@
-import { db, slugify } from './db.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { UPLOADS_DIR, db, slugify } from './db.js';
 import { siteConfig } from '../src/data/siteConfig.js';
 import { projects, PROJECT_CATEGORIES } from '../src/data/projects.js';
 
@@ -68,16 +70,22 @@ export function seedInitialData() {
         video_url, links_json, member_ids_json
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', 'public', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
+    const insertMedia = db.prepare(`
+      INSERT INTO media_files (
+        original_name, stored_name, mime_type, extension, category,
+        size_bytes, url, project_id, published
+      ) VALUES (?, ?, ?, ?, 'presentation', ?, ?, ?, 1)
+    `);
 
     projects.forEach((p, idx) => {
       const teamSlug = slugify(p.teamName);
-      const leadName = p.members[0]?.name || '';
+      const leadMember = p.members.find((m) => m.isLeader) || p.members[0];
       const teamRes = insertTeam.run(
         p.teamName,
         teamSlug,
         p.booth || '',
         `Student innovation team behind ${p.title}.`,
-        leadName,
+        leadMember?.name || '',
         idx
       );
       const teamId = Number(teamRes.lastInsertRowid);
@@ -87,34 +95,34 @@ export function seedInitialData() {
           teamId,
           m.name,
           m.role || '',
-          mIdx === 0 ? 'Team Lead' : 'Team Member',
-          mIdx === 0 ? 1 : 0,
+          m.designation || (mIdx === 0 ? 'Team Lead' : 'Team Member'),
+          m.isLeader ? 1 : 0,
           mIdx
         );
         return Number(memRes.lastInsertRowid);
       });
 
-      insertProject.run(
+      const projRes = insertProject.run(
         p.code,
         p.slug,
         p.title,
         p.tagline,
         p.category,
-        JSON.stringify(p.techStack.slice(0, 3)),
+        JSON.stringify(p.tags || p.techStack.slice(0, 3)),
         teamId,
         p.teamName,
         p.featured ? 1 : 0,
         idx,
         p.accent || 'orange',
         p.booth || '',
-        '',
+        p.objectives || '',
         p.problemStatement,
         p.proposedSolution,
         p.description,
         JSON.stringify(p.keyFeatures || []),
-        '',
-        '',
-        '',
+        p.outcomes || '',
+        p.achievements || '',
+        p.futureScope || '',
         JSON.stringify(p.techStack || []),
         JSON.stringify(p.sdgs || []),
         p.coverImage || '',
@@ -123,6 +131,27 @@ export function seedInitialData() {
         JSON.stringify(p.links || {}),
         JSON.stringify(memberIds)
       );
+      const projectId = Number(projRes.lastInsertRowid);
+
+      if (p.presentationFile) {
+        const diskPath = path.join(
+          UPLOADS_DIR,
+          'presentations',
+          p.presentationFile.storedName
+        );
+        if (fs.existsSync(diskPath)) {
+          const stat = fs.statSync(diskPath);
+          insertMedia.run(
+            p.presentationFile.originalName,
+            p.presentationFile.storedName,
+            p.presentationFile.mimeType,
+            p.presentationFile.extension,
+            stat.size,
+            `/uploads/presentations/${p.presentationFile.storedName}`,
+            projectId
+          );
+        }
+      }
     });
   }
 }

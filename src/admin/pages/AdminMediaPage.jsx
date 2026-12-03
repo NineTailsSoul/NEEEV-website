@@ -148,11 +148,11 @@ export default function AdminMediaPage() {
       <div className="p-6 rounded-2xl bg-white dark:bg-[#111115] border border-dashed border-zinc-300 dark:border-white/[0.16] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <p className="font-display text-base font-bold flex items-center gap-2">
-            <Upload className="w-4 h-4 text-[#FF5500]" />
+            <Upload className="w-4 h-4 text-[#0284C7]" />
             Upload Presentations & Images
           </p>
           <p className="text-xs text-zinc-500 mt-1">
-            Validated formats: <strong>PPT, PPTX, PDF</strong> (up to 35 MB) and{' '}
+            Validated formats: <strong>PPT, PPTX, PDF</strong> (up to 100 MB) and{' '}
             <strong>JPG, PNG, WEBP, GIF</strong> (up to 10 MB).
           </p>
         </div>
@@ -171,7 +171,7 @@ export default function AdminMediaPage() {
             ))}
           </select>
 
-          <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5500] hover:bg-[#ff6a1a] text-black text-sm font-semibold cursor-pointer">
+          <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold cursor-pointer">
             {uploading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
@@ -209,7 +209,7 @@ export default function AdminMediaPage() {
               type="button"
               onClick={() => setFilterType(t.id)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                filterType === t.id ? 'bg-[#FF5500] text-black font-semibold' : 'text-zinc-500'
+                filterType === t.id ? 'bg-sky-600 text-white font-semibold' : 'text-zinc-500'
               }`}
             >
               {t.label}
@@ -224,7 +224,7 @@ export default function AdminMediaPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search filename or project..."
-            className="pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.1] text-sm focus:outline-none focus:border-[#FF5500]"
+            className="pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.1] text-sm focus:outline-none focus:border-[#0284C7]"
           />
         </div>
       </div>
@@ -233,7 +233,7 @@ export default function AdminMediaPage() {
       <div className="rounded-2xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.08] overflow-hidden">
         {loading ? (
           <div className="py-20 flex justify-center">
-            <Loader2 className="w-6 h-6 text-[#FF5500] animate-spin" />
+            <Loader2 className="w-6 h-6 text-[#0284C7] animate-spin" />
           </div>
         ) : filtered.length === 0 ? (
           <div className="py-16 text-center text-sm text-zinc-500">
@@ -266,7 +266,7 @@ export default function AdminMediaPage() {
                               className="w-11 h-9 rounded-lg object-cover border border-zinc-200 dark:border-white/[0.1] shrink-0"
                             />
                           ) : (
-                            <div className="w-11 h-9 rounded-lg bg-[#FF5500]/15 border border-[#FF5500]/30 flex items-center justify-center text-[#FF5500] shrink-0">
+                            <div className="w-11 h-9 rounded-lg bg-sky-600/15 border border-[#0284C7]/30 flex items-center justify-center text-[#0284C7] shrink-0">
                               <FileText className="w-4 h-4" />
                             </div>
                           )}
@@ -320,7 +320,7 @@ export default function AdminMediaPage() {
                           )}
                           <a
                             href={`/api/media/${item.id}/download`}
-                            className="p-1.5 rounded-lg text-zinc-500 hover:text-[#FF5500] hover:bg-[#FF5500]/10"
+                            className="p-1.5 rounded-lg text-zinc-500 hover:text-[#0284C7] hover:bg-sky-600/10"
                             title="Download"
                           >
                             <Download className="w-4 h-4" />

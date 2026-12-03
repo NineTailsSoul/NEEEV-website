@@ -38,7 +38,7 @@ export default function Navbar({ onOpenSearch }) {
       return;
     }
 
-    const sectionIds = siteConfig.navigation.map((n) => n.href.replace('#', ''));
+    const sectionIds = (siteConfig.navigation || []).map((n) => n.href.replace('#', ''));
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -76,8 +76,8 @@ export default function Navbar({ onOpenSearch }) {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#09090B]/85 backdrop-blur-xl border-b border-white/[0.08]'
-          : 'bg-transparent border-b border-transparent'
+          ? 'bg-[#060B14]/88 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
+          : 'bg-[#03060C]/55 backdrop-blur-md border-b border-white/[0.06]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -87,29 +87,24 @@ export default function Navbar({ onOpenSearch }) {
             <img
               src={siteConfig.school.logoPath}
               alt={siteConfig.school.name}
-              className="h-8 w-8 rounded-md object-contain bg-white/5 p-1 border border-white/10"
+              className="h-8 w-8 rounded-md object-contain bg-[#0B1220] p-1 border border-white/15"
             />
           ) : (
-            <div className="h-9 w-9 rounded-lg bg-[#111115] border border-white/15 flex items-center justify-center group-hover:border-[#FF5500]/70 transition-colors">
-              <svg
-                viewBox="0 0 24 24"
-                className="w-5 h-5"
-                fill="none"
-                aria-hidden="true"
-              >
+            <div className="h-9 w-9 rounded-lg bg-[#0B1220] border border-white/15 shadow-sm flex items-center justify-center group-hover:border-[#0D84FF] transition-colors">
+              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
                 <path
                   d="M5 19V5L13 15V5"
-                  stroke="#F5F5F7"
+                  stroke="#FFFFFF"
                   strokeWidth="2"
                   strokeLinecap="square"
                 />
                 <path
                   d="M19 5V19"
-                  stroke="#FF5500"
+                  stroke="#0D84FF"
                   strokeWidth="2.2"
                   strokeLinecap="square"
                 />
-                <circle cx="19" cy="5" r="1.5" fill="#B8FF29" />
+                <circle cx="19" cy="5" r="1.6" fill="#38BDF8" />
               </svg>
             </div>
           )}
@@ -118,11 +113,11 @@ export default function Navbar({ onOpenSearch }) {
               <span className="font-display font-bold tracking-tight text-white text-base leading-none">
                 {siteConfig.event.name}
               </span>
-              <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded bg-white/[0.06] text-zinc-300 border border-white/[0.08]">
+              <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded bg-sky-500/10 text-sky-300 border border-sky-400/25">
                 {siteConfig.school.shortBadge}
               </span>
             </div>
-            <span className="text-[11px] text-zinc-400 leading-tight mt-0.5 hidden md:block">
+            <span className="text-[11px] text-slate-400 leading-tight mt-0.5 hidden md:block">
               {siteConfig.school.name}, {siteConfig.school.campus}
             </span>
           </div>
@@ -130,22 +125,22 @@ export default function Navbar({ onOpenSearch }) {
 
         {/* Desktop Links */}
         <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
-          {siteConfig.navigation.map((item) => {
+          {(siteConfig.navigation || []).map((item) => {
             const isActive = activeSection === item.href;
             return (
               <a
                 key={item.href}
                 href={`/${item.href}`}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`relative px-3.5 py-2 text-sm rounded-md transition-colors ${
+                className={`relative px-3.5 py-2 text-sm rounded-lg transition-colors ${
                   isActive
-                    ? 'text-white bg-white/[0.05]'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.04]'
+                    ? 'text-white font-medium bg-white/[0.06]'
+                    : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#FF5500]" />
+                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-[2px] rounded-full bg-[#0D84FF]" />
                 )}
               </a>
             );
@@ -157,12 +152,12 @@ export default function Navbar({ onOpenSearch }) {
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex items-center gap-2 px-3 py-1.5 text-xs sm:text-sm text-zinc-300 bg-[#111115] hover:bg-[#18181E] border border-white/[0.1] hover:border-white/[0.2] rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 px-3 py-1.5 text-xs sm:text-sm text-slate-200 bg-[#0B1220]/90 hover:bg-white/[0.08] border border-white/15 hover:border-sky-400/50 rounded-lg shadow-sm transition-colors"
             aria-label="Search projects and teams"
           >
-            <Search className="w-3.5 h-3.5 text-[#FF5500]" />
+            <Search className="w-3.5 h-3.5 text-[#38BDF8]" />
             <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden md:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-zinc-400 border border-white/[0.06]">
+            <kbd className="hidden md:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/[0.07] text-slate-300 border border-white/10">
               ⌘K
             </kbd>
           </button>
@@ -170,7 +165,7 @@ export default function Navbar({ onOpenSearch }) {
           <a
             href="/#projects"
             onClick={(e) => handleNavClick(e, '#projects')}
-            className="hidden sm:inline-flex items-center px-3.5 py-1.5 text-sm font-medium rounded-lg bg-[#FF5500] hover:bg-[#ff6a1a] text-black transition-colors"
+            className="hidden sm:inline-flex items-center px-4 py-1.5 text-sm font-semibold rounded-full bg-[#0D84FF] hover:bg-[#1E90FF] text-white shadow-[0_0_22px_rgba(13,132,255,0.35)] transition-colors"
           >
             {siteConfig.event.ctaPrimary}
           </a>
@@ -178,7 +173,7 @@ export default function Navbar({ onOpenSearch }) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-white/[0.08]"
+            className="lg:hidden p-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 border border-white/15"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -190,21 +185,21 @@ export default function Navbar({ onOpenSearch }) {
       {/* Scroll Progress Rail */}
       <motion.div
         style={{ scaleX }}
-        className="h-[2px] w-full origin-left bg-gradient-to-r from-[#FF5500] via-[#FF8800] to-[#B8FF29]"
+        className="h-[2px] w-full origin-left bg-gradient-to-r from-[#0D84FF] via-[#38BDF8] to-cyan-400"
       />
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#09090B]/95 backdrop-blur-xl border-b border-white/[0.08] px-4 py-4 space-y-1">
-          <p className="px-3 pb-2 text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+        <div className="lg:hidden bg-[#060B14]/95 backdrop-blur-xl border-b border-white/10 px-4 py-4 space-y-1 shadow-2xl">
+          <p className="px-3 pb-2 text-[11px] font-mono uppercase tracking-wider text-slate-400">
             {siteConfig.school.name} · {siteConfig.school.campus}
           </p>
-          {siteConfig.navigation.map((item) => (
+          {(siteConfig.navigation || []).map((item) => (
             <a
               key={item.href}
               href={`/${item.href}`}
               onClick={(e) => handleNavClick(e, item.href)}
-              className="block px-3 py-2.5 text-sm font-medium text-zinc-200 hover:text-white hover:bg-white/[0.05] rounded-lg"
+              className="block px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-[#38BDF8] hover:bg-white/[0.06] rounded-lg"
             >
               {item.label}
             </a>

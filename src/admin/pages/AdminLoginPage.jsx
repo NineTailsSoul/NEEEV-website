@@ -50,35 +50,43 @@ export default function AdminLoginPage() {
 
   if (checking) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-white flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-[#FF5500] animate-spin" />
+      <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center">
+        <Loader2 className="w-6 h-6 text-sky-600 animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F5F5F7] flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden">
       <div className="absolute inset-0 bg-architectural-grid pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute w-[480px] h-[480px] rounded-full opacity-35 blur-[120px] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(56,189,248,0.45) 0%, rgba(14,165,233,0.12) 60%, transparent 75%)',
+        }}
+      />
 
       <div className="relative z-10 w-full max-w-md">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white mb-6 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 hover:text-sky-600 mb-6 transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#FF5500]" />
+          <ArrowLeft className="w-3.5 h-3.5 text-sky-600" />
           Return to Public Showcase
         </Link>
 
-        <div className="rounded-2xl bg-[#111115] border border-white/[0.1] p-7 sm:p-8 shadow-2xl">
+        <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 shadow-xl shadow-slate-900/5">
           <div className="flex items-center gap-3 mb-6">
-            <div className="h-10 w-10 rounded-xl bg-[#09090B] border border-white/[0.12] flex items-center justify-center text-[#FF5500]">
-              {initialized ? <Lock className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5 text-[#B8FF29]" />}
+            <div className="h-10 w-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+              {initialized ? <Lock className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
             </div>
             <div>
-              <h1 className="font-display text-xl font-bold text-white">
+              <h1 className="font-display text-xl font-bold text-slate-900">
                 {initialized ? 'NEEV Admin Sign In' : 'Initialize Admin Account'}
               </h1>
-              <p className="text-xs text-zinc-400 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5">
                 {initialized
                   ? 'Protected CMS for CM SHRI School NEEV Showcase'
                   : 'First-time setup — create your primary administrator credentials'}
@@ -87,7 +95,7 @@ export default function AdminLoginPage() {
           </div>
 
           {error && (
-            <div className="mb-5 p-3 rounded-xl bg-red-950/60 border border-red-500/40 text-xs text-red-200">
+            <div className="mb-5 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
               {error}
             </div>
           )}
@@ -95,7 +103,7 @@ export default function AdminLoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {!initialized && (
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                <label className="block text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5">
                   Administrator Name
                 </label>
                 <input
@@ -103,13 +111,13 @@ export default function AdminLoginPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/[0.12] text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5">
                 Email Address
               </label>
               <input
@@ -119,12 +127,12 @@ export default function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@cmshri.edu.in"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/[0.12] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5">
                 Password
               </label>
               <input
@@ -135,13 +143,13 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimum 8 characters"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/[0.12] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500"
               />
             </div>
 
             {!initialized && (
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                <label className="block text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5">
                   Confirm Password
                 </label>
                 <input
@@ -150,7 +158,7 @@ export default function AdminLoginPage() {
                   minLength={8}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/[0.12] text-sm text-white focus:outline-none focus:border-[#FF5500]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                 />
               </div>
             )}
@@ -158,7 +166,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full mt-2 py-3 rounded-xl bg-[#FF5500] hover:bg-[#ff6a1a] text-black font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+              className="w-full mt-2 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-sky-600/20 transition-colors disabled:opacity-60"
             >
               {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
               {initialized ? 'Sign In to Dashboard' : 'Create Admin & Continue'}

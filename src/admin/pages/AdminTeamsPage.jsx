@@ -250,15 +250,15 @@ export default function AdminTeamsPage() {
           <button
             type="button"
             onClick={() => openTeamEditor()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.12] text-xs sm:text-sm font-medium hover:border-[#FF5500]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.12] text-xs sm:text-sm font-medium hover:border-[#0284C7]"
           >
-            <Plus className="w-4 h-4 text-[#FF5500]" />
+            <Plus className="w-4 h-4 text-[#0284C7]" />
             Add Team
           </button>
           <button
             type="button"
             onClick={() => openMemberEditor()}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FF5500] hover:bg-[#ff6a1a] text-black text-xs sm:text-sm font-semibold"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold"
           >
             <Plus className="w-4 h-4" />
             Add Member
@@ -273,7 +273,7 @@ export default function AdminTeamsPage() {
             type="button"
             onClick={() => setTab('teams')}
             className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
-              tab === 'teams' ? 'bg-[#FF5500] text-black font-semibold' : 'text-zinc-500'
+              tab === 'teams' ? 'bg-sky-600 text-white font-semibold' : 'text-zinc-500'
             }`}
           >
             Teams ({teams.length})
@@ -282,7 +282,7 @@ export default function AdminTeamsPage() {
             type="button"
             onClick={() => setTab('members')}
             className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
-              tab === 'members' ? 'bg-[#FF5500] text-black font-semibold' : 'text-zinc-500'
+              tab === 'members' ? 'bg-sky-600 text-white font-semibold' : 'text-zinc-500'
             }`}
           >
             Team Members ({members.length})
@@ -297,7 +297,7 @@ export default function AdminTeamsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`Search ${tab}...`}
-              className="pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.1] text-sm focus:outline-none focus:border-[#FF5500]"
+              className="pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.1] text-sm focus:outline-none focus:border-[#0284C7]"
             />
           </div>
 
@@ -320,7 +320,7 @@ export default function AdminTeamsPage() {
 
       {loading ? (
         <div className="py-20 flex justify-center">
-          <Loader2 className="w-6 h-6 text-[#FF5500] animate-spin" />
+          <Loader2 className="w-6 h-6 text-[#0284C7] animate-spin" />
         </div>
       ) : tab === 'teams' ? (
         <div className="rounded-2xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.08] overflow-hidden">
@@ -391,7 +391,7 @@ export default function AdminTeamsPage() {
                           <button
                             type="button"
                             onClick={() => openTeamEditor(team)}
-                            className="p-1.5 rounded-lg text-zinc-500 hover:text-[#FF5500] hover:bg-[#FF5500]/10"
+                            className="p-1.5 rounded-lg text-zinc-500 hover:text-[#0284C7] hover:bg-sky-600/10"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
@@ -468,7 +468,7 @@ export default function AdminTeamsPage() {
                           <div>
                             <p className="font-semibold inline-flex items-center gap-1.5">
                               {m.name}
-                              {m.isLeader && <Crown className="w-3.5 h-3.5 text-[#FF5500]" />}
+                              {m.isLeader && <Crown className="w-3.5 h-3.5 text-[#0284C7]" />}
                             </p>
                             {m.contact && <p className="text-xs text-zinc-500">{m.contact}</p>}
                           </div>
@@ -495,7 +495,7 @@ export default function AdminTeamsPage() {
                           <button
                             type="button"
                             onClick={() => openMemberEditor(m)}
-                            className="p-1.5 rounded-lg text-zinc-500 hover:text-[#FF5500] hover:bg-[#FF5500]/10"
+                            className="p-1.5 rounded-lg text-zinc-500 hover:text-[#0284C7] hover:bg-sky-600/10"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
@@ -578,7 +578,7 @@ export default function AdminTeamsPage() {
               type="checkbox"
               checked={teamForm.published}
               onChange={(e) => setTeamForm((f) => ({ ...f, published: e.target.checked }))}
-              className="accent-[#FF5500]"
+              className="accent-sky-600"
             />
             Publish team on public website
           </label>
@@ -593,7 +593,7 @@ export default function AdminTeamsPage() {
             <button
               type="submit"
               disabled={savingTeam}
-              className="px-4 py-2 rounded-xl bg-[#FF5500] text-black font-semibold text-sm inline-flex items-center gap-2"
+              className="px-4 py-2 rounded-xl bg-sky-600 text-white font-semibold text-sm inline-flex items-center gap-2"
             >
               {savingTeam && <Loader2 className="w-4 h-4 animate-spin" />}
               Save Team
@@ -703,7 +703,7 @@ export default function AdminTeamsPage() {
                 type="checkbox"
                 checked={memberForm.isLeader}
                 onChange={(e) => setMemberForm((f) => ({ ...f, isLeader: e.target.checked }))}
-                className="accent-[#FF5500]"
+                className="accent-sky-600"
               />
               Team Leader
             </label>
@@ -712,7 +712,7 @@ export default function AdminTeamsPage() {
                 type="checkbox"
                 checked={memberForm.published}
                 onChange={(e) => setMemberForm((f) => ({ ...f, published: e.target.checked }))}
-                className="accent-[#FF5500]"
+                className="accent-sky-600"
               />
               Publish Member Profile
             </label>
@@ -729,7 +729,7 @@ export default function AdminTeamsPage() {
             <button
               type="submit"
               disabled={savingMember}
-              className="px-4 py-2 rounded-xl bg-[#FF5500] text-black font-semibold text-sm inline-flex items-center gap-2"
+              className="px-4 py-2 rounded-xl bg-sky-600 text-white font-semibold text-sm inline-flex items-center gap-2"
             >
               {savingMember && <Loader2 className="w-4 h-4 animate-spin" />}
               Save Member

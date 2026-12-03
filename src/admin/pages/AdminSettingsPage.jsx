@@ -91,7 +91,7 @@ export default function AdminSettingsPage() {
         <button
           type="submit"
           disabled={savingProfile}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF5500] text-black text-sm font-semibold"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 text-white text-sm font-semibold"
         >
           {savingProfile ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           Save Profile
@@ -103,7 +103,7 @@ export default function AdminSettingsPage() {
         className="p-6 rounded-2xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.08] space-y-4"
       >
         <h2 className="font-display text-lg font-bold flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-[#B8FF29]" />
+          <ShieldCheck className="w-5 h-5 text-[#0EA5E9]" />
           Change Password
         </h2>
         <div className="space-y-4">

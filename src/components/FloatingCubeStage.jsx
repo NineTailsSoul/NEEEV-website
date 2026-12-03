@@ -24,12 +24,12 @@ const STOP_POSES = [
 ];
 
 /**
- * Builds a high-contrast dark product-photography studio environment map using
- * directional softbox light panels so brushed/chamfered metal reflects razor-sharp highlights.
+ * Builds a sleek dark obsidian & electric-blue studio environment map using directional
+ * softbox light panels so brushed metallic & emissive surfaces gleam cleanly on dark obsidian.
  */
-function createDarkStudioEnvironment(renderer) {
+function createLightStudioEnvironment(renderer) {
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x060608);
+  envScene.background = new THREE.Color(0x06101f);
 
   const addPanel = (color, intensity, position, scale, lookAt = new THREE.Vector3(0, 0, 0)) => {
     const geo = new THREE.PlaneGeometry(1, 1);
@@ -44,20 +44,20 @@ function createDarkStudioEnvironment(renderer) {
     envScene.add(mesh);
   };
 
-  // Overhead cool diffused softbox
-  addPanel(0xf4f6ff, 4.2, new THREE.Vector3(0, 8, 2), new THREE.Vector3(9, 6, 1));
-  // Front-right crisp silver specular strip
-  addPanel(0xffffff, 5.5, new THREE.Vector3(7, 3, 5), new THREE.Vector3(2.2, 8, 1));
-  // Left electric-orange rim softbox
-  addPanel(0xff5500, 4.8, new THREE.Vector3(-7, 1.5, 2), new THREE.Vector3(2.6, 7, 1));
-  // Back-right cool architectural rim
-  addPanel(0x88b8ff, 3.2, new THREE.Vector3(5, -1, -7), new THREE.Vector3(4, 6, 1));
-  // Subtle lime under-bounce strip
-  addPanel(0xb8ff29, 1.8, new THREE.Vector3(-2, -7, 1), new THREE.Vector3(6, 2, 1));
+  // Overhead crisp white specular key softbox
+  addPanel(0xffffff, 4.2, new THREE.Vector3(0, 8, 2), new THREE.Vector3(9, 6, 1));
+  // Front-right metallic glint strip
+  addPanel(0xe2e8f0, 4.6, new THREE.Vector3(7, 3, 5), new THREE.Vector3(2.8, 8, 1));
+  // Left electric-blue atmospheric rim softbox
+  addPanel(0x0d84ff, 5.2, new THREE.Vector3(-7, 1.5, 2), new THREE.Vector3(3.4, 7, 1));
+  // Back-right ice-cyan architectural rim
+  addPanel(0x38bdf8, 4.0, new THREE.Vector3(5, -1, -7), new THREE.Vector3(4.5, 6, 1));
+  // Deep cobalt floor bounce
+  addPanel(0x0f2744, 2.4, new THREE.Vector3(0, -7, 1), new THREE.Vector3(9, 4, 1));
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
-  const envTarget = pmrem.fromScene(envScene, 0.035);
+  const envTarget = pmrem.fromScene(envScene, 0.04);
 
   envScene.traverse((obj) => {
     if (obj.isMesh) {
@@ -75,12 +75,17 @@ function createDarkStudioEnvironment(renderer) {
  * Features custom dark-studio HDRI reflections, self-shadowing PBR materials,
  * and an inner energy-core light that intensifies as the cube unfolds.
  */
-export default function FloatingCubeStage() {
+export default function FloatingCubeStage({ onProgress, onReady }) {
   const canvasHostRef = useRef(null);
+  const callbacksRef = useRef({ onProgress, onReady });
+  callbacksRef.current = { onProgress, onReady };
 
   useEffect(() => {
     const host = canvasHostRef.current;
     if (!host) return undefined;
+
+    const notifyProgress = (pct) => callbacksRef.current.onProgress?.(pct);
+    const notifyReady = () => callbacksRef.current.onReady?.();
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -92,6 +97,8 @@ export default function FloatingCubeStage() {
         powerPreference: 'high-performance',
       });
     } catch {
+      notifyProgress(100);
+      notifyReady();
       return undefined;
     }
 
@@ -105,7 +112,7 @@ export default function FloatingCubeStage() {
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const envTarget = createDarkStudioEnvironment(renderer);
+    const envTarget = createLightStudioEnvironment(renderer);
     scene.environment = envTarget.texture;
 
     const fov = 38;
@@ -118,10 +125,10 @@ export default function FloatingCubeStage() {
     );
     camera.position.set(0, 0, camZ);
 
-    // Physical 3-point + rim studio light rig with real self-shadowing
-    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x09090b, 0.35));
+    // Physical 3-point + Electric Blue rim studio light rig
+    scene.add(new THREE.HemisphereLight(0xbae6fd, 0x0b1628, 1.0));
 
-    const keyLight = new THREE.DirectionalLight(0xf8fafc, 2.6);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.9);
     keyLight.position.set(4.5, 6.5, 5.5);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -136,13 +143,13 @@ export default function FloatingCubeStage() {
     keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
 
-    const orangeRim = new THREE.PointLight(0xff5500, 14, 15, 1.7);
-    orangeRim.position.set(-3.6, 1.8, 2.8);
-    scene.add(orangeRim);
+    const skyRim = new THREE.PointLight(0x0d84ff, 16, 16, 1.6);
+    skyRim.position.set(-3.6, 1.8, 2.8);
+    scene.add(skyRim);
 
-    const limeFill = new THREE.PointLight(0xb8ff29, 7, 13, 1.7);
-    limeFill.position.set(3.2, -2.5, -1.6);
-    scene.add(limeFill);
+    const cyanFill = new THREE.PointLight(0x38bdf8, 8, 13, 1.6);
+    cyanFill.position.set(3.2, -2.5, -1.6);
+    scene.add(cyanFill);
 
     const cubeGroup = new THREE.Group();
     const spinGroup = new THREE.Group();
@@ -222,10 +229,35 @@ export default function FloatingCubeStage() {
           openAction.paused = true;
           openDuration = clip.duration || 1;
         }
+
+        notifyProgress(92);
+        // Pre-compile WebGL shaders & render first frame behind preloader
+        try {
+          renderer.compile(scene, camera);
+          renderer.render(scene, camera);
+        } catch {
+          // Ignore compile hint error
+        }
+
+        requestAnimationFrame(() => {
+          if (disposed) return;
+          notifyProgress(100);
+          window.setTimeout(() => {
+            if (!disposed) notifyReady();
+          }, 180);
+        });
       },
-      undefined,
+      (xhr) => {
+        if (disposed) return;
+        if (xhr && xhr.lengthComputable && xhr.total > 0) {
+          const pct = Math.min(88, Math.round((xhr.loaded / xhr.total) * 88));
+          notifyProgress(pct);
+        }
+      },
       () => {
-        // Silent fail if asset cannot be fetched
+        if (disposed) return;
+        notifyProgress(100);
+        notifyReady();
       }
     );
 

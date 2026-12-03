@@ -5,12 +5,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#09090B',
-        carbon: '#111115',
-        elevated: '#18181E',
-        accent: {
-          orange: '#FF5500',
-          lime: '#B8FF29',
+        canvas: '#FFFFFF',
+        surface: '#F8FAFC',
+        ink: '#0F172A',
+        skybrand: {
+          50: '#F0F9FF',
+          100: '#E0F2FE',
+          400: '#38BDF8',
+          500: '#0EA5E9',
+          600: '#0284C7',
+          700: '#0369A1',
         },
       },
       fontFamily: {

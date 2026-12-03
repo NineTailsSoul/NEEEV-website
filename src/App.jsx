@@ -29,8 +29,8 @@ function RequireAdmin({ children }) {
   const { authenticated, checking } = useAuth();
   if (checking) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-white flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-[#FF5500] animate-spin" />
+      <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center">
+        <Loader2 className="w-6 h-6 text-sky-600 animate-spin" />
       </div>
     );
   }
@@ -64,7 +64,7 @@ function PublicSiteShell() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#F5F5F7]">
+    <div className="min-h-screen flex flex-col bg-[#03060C] text-slate-100">
       <Navbar onOpenSearch={() => setSearchOpen(true)} />
       <CommandSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
@@ -102,8 +102,8 @@ function AppRoutes() {
     return (
       <Suspense
         fallback={
-          <div className="min-h-screen bg-[#09090B] text-white flex items-center justify-center">
-            <Loader2 className="w-6 h-6 text-[#FF5500] animate-spin" />
+          <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center">
+            <Loader2 className="w-6 h-6 text-sky-600 animate-spin" />
           </div>
         }
       >

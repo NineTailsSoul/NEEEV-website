@@ -34,7 +34,7 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [dark, setDark] = useState(() => {
-    return localStorage.getItem('neev_admin_theme') !== 'light';
+    return localStorage.getItem('neev_admin_theme') === 'dark';
   });
 
   useEffect(() => {
@@ -66,7 +66,7 @@ export default function AdminLayout() {
         >
           <div className="h-16 px-5 flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.08]">
             <Link to="/admin" className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-lg bg-[#09090B] border border-white/15 flex items-center justify-center text-[#FF5500] font-display font-bold">
+              <div className="h-8 w-8 rounded-lg bg-sky-600 text-white flex items-center justify-center font-display font-bold shadow-sm">
                 N
               </div>
               <div>
@@ -98,7 +98,7 @@ export default function AdminLayout() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#FF5500] text-black font-semibold'
+                        ? 'bg-sky-600 text-white font-semibold'
                         : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.05]'
                     }`
                   }
@@ -118,7 +118,7 @@ export default function AdminLayout() {
               className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium bg-zinc-100 dark:bg-white/[0.04] hover:bg-zinc-200 dark:hover:bg-white/[0.08] transition-colors"
             >
               <span>View Live Website</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#FF5500]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#0284C7]" />
             </Link>
 
             <div className="px-3 py-2 rounded-xl bg-zinc-100/70 dark:bg-[#09090B]/70 border border-zinc-200 dark:border-white/[0.06] flex items-center justify-between gap-2">
@@ -160,7 +160,7 @@ export default function AdminLayout() {
               <button
                 type="button"
                 onClick={() => setDark((d) => !d)}
-                className="p-2 rounded-xl border border-zinc-200 dark:border-white/[0.1] bg-white dark:bg-[#111115] text-zinc-600 dark:text-zinc-300 hover:border-[#FF5500]"
+                className="p-2 rounded-xl border border-zinc-200 dark:border-white/[0.1] bg-white dark:bg-[#111115] text-zinc-600 dark:text-zinc-300 hover:border-[#0284C7]"
                 aria-label="Toggle admin theme"
                 title={dark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >

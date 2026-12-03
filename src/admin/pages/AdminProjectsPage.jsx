@@ -168,7 +168,7 @@ export default function AdminProjectsPage() {
             setEditingProject(null);
             setModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5500] hover:bg-[#ff6a1a] text-black text-sm font-semibold transition-colors shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-colors shrink-0"
         >
           <Plus className="w-4 h-4" />
           Add Project
@@ -184,7 +184,7 @@ export default function AdminProjectsPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search title, code, team..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/[0.1] text-sm focus:outline-none focus:border-[#FF5500]"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/[0.1] text-sm focus:outline-none focus:border-[#0284C7]"
           />
         </div>
 
@@ -226,7 +226,7 @@ export default function AdminProjectsPage() {
       <div className="rounded-2xl bg-white dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.08] overflow-hidden">
         {loading ? (
           <div className="py-20 flex justify-center">
-            <Loader2 className="w-6 h-6 text-[#FF5500] animate-spin" />
+            <Loader2 className="w-6 h-6 text-[#0284C7] animate-spin" />
           </div>
         ) : filtered.length === 0 ? (
           <div className="py-16 text-center text-sm text-zinc-500">
@@ -286,7 +286,7 @@ export default function AdminProjectsPage() {
                           />
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs text-[#FF5500]">{proj.code}</span>
+                              <span className="font-mono text-xs text-[#0284C7]">{proj.code}</span>
                               <span className="font-semibold truncate">{proj.title}</span>
                             </div>
                             <p className="text-xs text-zinc-500 truncate max-w-xs">{proj.tagline}</p>
@@ -309,7 +309,7 @@ export default function AdminProjectsPage() {
                           onClick={() => handleToggleFeatured(proj)}
                           className={`p-1.5 rounded-lg transition-colors ${
                             proj.featured
-                              ? 'text-[#FF5500] bg-[#FF5500]/10'
+                              ? 'text-[#0284C7] bg-sky-600/10'
                               : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-white'
                           }`}
                           title="Toggle Featured"
@@ -347,7 +347,7 @@ export default function AdminProjectsPage() {
                               setEditingProject(proj);
                               setModalOpen(true);
                             }}
-                            className="p-1.5 rounded-lg text-zinc-500 hover:text-[#FF5500] hover:bg-[#FF5500]/10"
+                            className="p-1.5 rounded-lg text-zinc-500 hover:text-[#0284C7] hover:bg-sky-600/10"
                             title="Edit project"
                           >
                             <Edit3 className="w-4 h-4" />
